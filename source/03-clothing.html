@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atelier Noir — Clothing website sample</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  @page { size: 1600px 1000px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { font-family: 'Manrope', Arial, sans-serif; color: #151412; background: #F3EFE7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 1600px; height: 1000px; padding: 30px 52px 20px; display: flex; flex-direction: column; }
+  header { display: flex; justify-content: space-between; align-items: center; height: 54px; flex: none; }
+  .brand { font-size: 19px; font-weight: 800; letter-spacing: 5.5px; }
+  nav { display: flex; gap: 34px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600; color: #5C5851; }
+  nav b { color: #151412; }
+  .actions { display: flex; gap: 22px; font-size: 12px; font-weight: 600; letter-spacing: .5px; align-items: center; }
+  .bag { border: 1px solid #151412; border-radius: 100px; padding: 9px 16px; }
+  .rule { height: 1px; background: rgba(21,20,18,.16); margin-top: 18px; flex: none; }
+  /* hero */
+  .hero { flex: 1; display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 52px; padding: 26px 0 22px; align-items: stretch; min-height: 0; }
+  .copy { display: flex; flex-direction: column; justify-content: center; padding-left: 8px; }
+  .eyebrow { display: flex; align-items: center; gap: 13px; font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 700; color: #8A5A44; margin-bottom: 22px; }
+  .eyebrow::before { content: ''; width: 28px; height: 1.5px; background: #A95037; }
+  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 104px; line-height: .9; letter-spacing: -1.6px; }
+  h1 em { font-style: italic; color: #A95037; }
+  .lead { font-size: 15.5px; line-height: 1.75; color: #625E56; max-width: 430px; margin-top: 25px; }
+  .cta-row { display: flex; align-items: center; gap: 26px; margin-top: 33px; }
+  .btn { background: #171614; color: #F6F2EA; padding: 17px 26px; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 14px; border-radius: 2px; }
+  .textlink { font-size: 12px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; border-bottom: 1px solid #171614; padding-bottom: 4px; }
+  .details { display: flex; gap: 34px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(21,20,18,.15); max-width: 445px; }
+  .details div { flex: 1; }
+  .details b { display: block; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 23px; }
+  .details span { display: block; margin-top: 3px; color: #777168; font-size: 11px; letter-spacing: .5px; }
+  /* editorial images */
+  .editorial { display: grid; grid-template-columns: 1.32fr .68fr; gap: 16px; min-height: 0; }
+  .main-shot { position: relative; border-radius: 6px; overflow: hidden; background: #D6CFC2; }
+  .main-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
+  .main-shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(15,14,12,.55)); }
+  .shot-label { position: absolute; left: 20px; top: 20px; background: #F4EFE6; color: #181714; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; padding: 8px 11px; border-radius: 2px; z-index: 2; }
+  .shot-caption { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 2; color: #fff; display: flex; justify-content: space-between; align-items: flex-end; }
+  .shot-caption b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 29px; letter-spacing: .1px; }
+  .shot-caption span { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: rgba(255,255,255,.82); }
+  .side-shots { display: grid; grid-template-rows: 1.25fr .75fr; gap: 16px; min-height: 0; }
+  .side { position: relative; overflow: hidden; border-radius: 6px; background: #D9D2C6; }
+  .side img { width: 100%; height: 100%; object-fit: cover; }
+  .side:first-child img { object-position: center 35%; }
+  .side .mini { position: absolute; left: 16px; bottom: 16px; background: rgba(246,242,234,.94); padding: 11px 14px; border-radius: 3px; }
+  .mini small { display: block; font-size: 9px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #94614C; margin-bottom: 3px; }
+  .mini b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 21px; color: #191815; }
+  /* bottom cards */
+  .edit { flex: none; padding-top: 17px; }
+  .edit-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+  .edit-head h2 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; }
+  .edit-head span { font-size: 11px; color: #716C63; letter-spacing: .4px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; height: 118px; }
+  .card { display: flex; gap: 15px; background: #FBF8F2; border: 1px solid rgba(21,20,18,.09); border-radius: 6px; padding: 10px; align-items: center; }
+  .card .pic { width: 92px; height: 96px; border-radius: 4px; overflow: hidden; flex: none; background: #DDD6C9; }
+  .card .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .card small { font-size: 9px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 800; color: #9A624D; }
+  .card h3 { font-family: 'Instrument Serif', Georgia, serif; font-size: 23px; font-weight: 400; margin: 3px 0 4px; line-height: 1; }
+  .card p { font-size: 12px; color: #3E3B36; font-weight: 600; letter-spacing: .2px; }
+  .card p span { color: #8A857C; font-weight: 500; margin-left: 7px; }
+  footer { display: flex; justify-content: space-between; font-size: 10px; color: #89837A; padding-top: 12px; letter-spacing: .4px; flex: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">ATELIER NOIR</div>
+    <nav><b>New arrivals</b><span>Women</span><span>Men</span><span>Tailoring</span><span>Journal</span></nav>
+    <div class="actions"><span>Search</span><span>Account</span><span class="bag">Bag (0)</span></div>
+  </header>
+  <div class="rule"></div>
+
+  <section class="hero">
+    <div class="copy">
+      <div class="eyebrow">The Autumn Edit · 2026</div>
+      <h1>Quiet forms.<br><em>Lasting presence.</em></h1>
+      <p class="lead">Clothes with nothing to prove. Natural fibres, precise cuts and a palette made to live in — designed in small runs, made to be kept.</p>
+      <div class="cta-row"><span class="btn">Explore the collection <span>→</span></span><span class="textlink">Book a private fitting</span></div>
+      <div class="details">
+        <div><b>Natural fibres</b><span>Wool, silk, organic cotton</span></div>
+        <div><b>Small runs</b><span>Considered, never mass-made</span></div>
+        <div><b>Made to last</b><span>Complimentary repairs, always</span></div>
+      </div>
+    </div>
+    <div class="editorial">
+      <div class="main-shot"><img src="../assets/img/fashion-model.jpg" alt="Model wearing a tailored coat"><span class="shot-label">Look 01 · The City Coat</span><div class="shot-caption"><b>Dressed for the day ahead.</b><span>Campaign / AW26</span></div></div>
+      <div class="side-shots">
+        <div class="side"><img src="../assets/img/fashion-coat.jpg" alt="Considered wardrobe pieces"><div class="mini"><small>Just in</small><b>The Tailoring Room</b></div></div>
+        <div class="side"><img src="../assets/img/fashion-rack.jpg" alt="Accessories and leather goods"><div class="mini"><small>Accessories</small><b>Finishing touches</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="edit">
+    <div class="edit-head"><h2>Pieces to live in</h2><span>Complimentary shipping on orders over $250 · Easy 30-day returns</span></div>
+    <div class="cards">
+      <div class="card"><div class="pic"><img src="../assets/img/fashion-model.jpg" alt="The City Coat"></div><div><small>Outerwear</small><h3>The City Coat</h3><p>$480 <span>· 3 colours</span></p></div></div>
+      <div class="card"><div class="pic"><img src="../assets/img/fashion-coat.jpg" alt="The Everyday Edit"></div><div><small>Essentials</small><h3>The Everyday Edit</h3><p>$145 <span>· Organic cotton</span></p></div></div>
+      <div class="card"><div class="pic"><img src="../assets/img/fashion-rack.jpg" alt="The Leather Accent"></div><div><small>Accessories</small><h3>The Leather Accent</h3><p>$210 <span>· Hand-finished</span></p></div></div>
+    </div>
+  </section>
+  <footer><span>© 2026 Atelier Noir · Fictional brand sample for design review</span><span>Designed in Lisbon · Crafted in Portugal · Considered in every detail</span></footer>
+</div>
+</body>
+</html>

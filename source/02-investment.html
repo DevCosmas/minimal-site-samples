@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northstar — Investment website sample</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  @page { size: 1600px 1000px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { font-family: 'Manrope', Arial, sans-serif; background: #0B2A22; color: #F3EFE4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 1600px; height: 1000px; padding: 36px 64px 30px; display: flex; flex-direction: column; background: radial-gradient(1000px 600px at 86% 12%, rgba(70,120,91,.32), transparent 65%), #0B2A22; position: relative; overflow: hidden; }
+  .page::before { content: ''; position: absolute; width: 680px; height: 680px; border: 1px solid rgba(220,232,206,.10); border-radius: 50%; right: -260px; top: -220px; }
+  header { display: flex; align-items: center; justify-content: space-between; height: 54px; flex: none; position: relative; z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; letter-spacing: .2px; }
+  .mark { width: 31px; height: 31px; border: 1px solid rgba(243,239,228,.55); border-radius: 50%; display: grid; place-items: center; font-family: 'Manrope'; font-size: 10px; font-weight: 700; }
+  nav { display: flex; gap: 36px; font-size: 13.5px; font-weight: 500; color: #BDCBC0; }
+  nav b { color: #F3EFE4; font-weight: 600; }
+  .actions { display: flex; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 600; }
+  .ghost { border: 1px solid rgba(243,239,228,.3); border-radius: 100px; padding: 12px 22px; }
+  /* hero */
+  .hero { flex: 1; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 66px; align-items: center; padding: 26px 0 18px; position: relative; z-index: 2; }
+  .kicker { display: flex; align-items: center; gap: 12px; text-transform: uppercase; letter-spacing: 2.5px; font-size: 11.5px; font-weight: 700; color: #BFD6A8; margin-bottom: 25px; }
+  .kicker::before { content: ''; width: 32px; height: 1px; background: #BFD6A8; }
+  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 104px; line-height: .92; letter-spacing: -1.6px; }
+  h1 em { font-style: italic; color: #C9DFAD; }
+  .lead { margin-top: 27px; font-size: 16.5px; line-height: 1.72; color: #B7C8BC; max-width: 510px; font-weight: 400; }
+  .cta-row { display: flex; align-items: center; gap: 26px; margin-top: 36px; }
+  .btn { background: #D8E8BE; color: #102A21; border-radius: 100px; padding: 17px 27px; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 12px; }
+  .textlink { font-size: 13.5px; font-weight: 600; color: #EDEADF; border-bottom: 1px solid rgba(237,234,223,.4); padding-bottom: 4px; }
+  .trust { display: flex; gap: 30px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(243,239,228,.13); max-width: 500px; }
+  .trust small { display: block; color: #8CA399; font-size: 11px; text-transform: uppercase; letter-spacing: 1.3px; margin-bottom: 4px; }
+  .trust b { font-size: 13px; font-weight: 600; color: #E8E6DB; }
+  /* visual */
+  .visual { position: relative; height: 560px; }
+  .photo { position: absolute; inset: 0 0 56px 44px; border-radius: 200px 200px 26px 26px; overflow: hidden; background: #24453A; z-index: 1; isolation: isolate; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; filter: saturate(.72) contrast(1.02); }
+  .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,42,34,.05) 40%, rgba(11,42,34,.6)); }
+  .photo .caption { position: absolute; z-index: 2; right: 26px; bottom: 24px; color: #F1EEE3; text-align: right; max-width: 210px; }
+  .caption small { display: block; font-size: 10.5px; letter-spacing: 1.8px; text-transform: uppercase; color: #D6E5C2; margin-bottom: 5px; }
+  .caption b { font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1.05; font-weight: 400; display: block; }
+  .chart-card { position: absolute; left: 0; bottom: 0; width: 318px; background: #F4F0E4; color: #10291F; border-radius: 20px; padding: 20px 22px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.28); z-index: 3; }
+  .chart-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .chart-top small { display: block; text-transform: uppercase; letter-spacing: 1.4px; font-size: 9.5px; font-weight: 700; color: #718075; margin-bottom: 5px; }
+  .chart-top b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 34px; letter-spacing: -.3px; }
+  .change { background: #DDEBCB; color: #1C4A31; border-radius: 100px; padding: 6px 9px; font-size: 11px; font-weight: 700; }
+  svg { display: block; width: 100%; height: 84px; margin-top: 9px; }
+  .chart-foot { display: flex; justify-content: space-between; font-size: 10px; color: #7B887E; margin-top: 7px; font-weight: 600; }
+  .badge { position: absolute; right: -6px; top: 40px; z-index: 3; background: #1D4638; border: 1px solid rgba(243,239,228,.16); border-radius: 16px; padding: 15px 18px; width: 170px; box-shadow: 0 18px 40px rgba(0,0,0,.2); }
+  .badge small { display: block; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: #A8BFAF; margin-bottom: 6px; }
+  .badge b { font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; font-weight: 400; color: #E7F0D8; display: block; }
+  .badge span { font-size: 10.5px; color: #9CB3A4; }
+  /* bottom */
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(243,239,228,.15); padding-top: 21px; flex: none; position: relative; z-index: 2; }
+  .metric { padding-right: 26px; border-right: 1px solid rgba(243,239,228,.12); margin-right: 26px; }
+  .metric:last-child { border: 0; margin: 0; padding: 0; }
+  .metric b { display: block; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 37px; line-height: 1; color: #F2EFE5; }
+  .metric b em { font-style: normal; color: #C9DFAD; }
+  .metric span { display: block; margin-top: 7px; color: #9DB3A6; font-size: 11.5px; line-height: 1.4; }
+  footer { display: flex; justify-content: space-between; color: #789186; font-size: 10.5px; padding-top: 17px; letter-spacing: .2px; flex: none; position: relative; z-index: 2; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand"><span class="mark">N</span> Northstar Capital</div>
+    <nav><b>Approach</b><span>Strategies</span><span>Insights</span><span>Our firm</span></nav>
+    <div class="actions"><span>Client login</span><span class="ghost">Book a review</span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">Private wealth · Since 2008</div>
+      <h1>Wealth, with a<br><em>longer view.</em></h1>
+      <p class="lead">Clear advice and disciplined investing for families, founders and the people who advise them. We look past the noise of the quarter to protect what matters for the decades ahead.</p>
+      <div class="cta-row"><span class="btn">Book a private review <span>→</span></span><span class="textlink">Explore our approach</span></div>
+      <div class="trust">
+        <div><small>Independent</small><b>Fee-only advice</b></div>
+        <div><small>Aligned</small><b>We invest alongside you</b></div>
+        <div><small>Global</small><b>12 markets, one plan</b></div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="photo"><img src="../assets/img/invest-building.jpg" alt="Modern glass office building viewed from below"></div>
+      <div class="badge"><small>Sample portfolio</small><b>+12.4%</b><span>Annual return, net of fees*</span></div>
+      <div class="chart-card">
+        <div class="chart-top"><div><small>Growth of $100,000</small><b>$248,560</b></div><span class="change">↗ 12.4% YTD</span></div>
+        <svg viewBox="0 0 270 84" preserveAspectRatio="none">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6B4D" stop-opacity=".28"/><stop offset="1" stop-color="#2E6B4D" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 70 C18 68 24 56 40 58 S62 64 78 52 S100 44 116 48 S138 42 154 32 S176 38 192 26 S218 22 236 14 S258 12 270 4 L270 84 L0 84 Z" fill="url(#g)"/>
+          <path d="M0 70 C18 68 24 56 40 58 S62 64 78 52 S100 44 116 48 S138 42 154 32 S176 38 192 26 S218 22 236 14 S258 12 270 4" fill="none" stroke="#245A41" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="270" cy="4" r="4" fill="#D8E8BE" stroke="#245A41" stroke-width="2"/>
+        </svg>
+        <div class="chart-foot"><span>2021</span><span>2023</span><span>2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics">
+    <div class="metric"><b>$4.2<em>B</em></b><span>Assets under advice across private clients</span></div>
+    <div class="metric"><b>18 <em>yrs</em></b><span>Average length of a client relationship</span></div>
+    <div class="metric"><b>94<em>%</em></b><span>Clients who stay with us year after year</span></div>
+    <div class="metric"><b>40+</b><span>Specialists in planning, tax and portfolio strategy</span></div>
+  </section>
+  <footer><span>© 2026 Northstar Capital · Fictional brand sample for design review</span><span>Capital at risk. Past performance does not predict future returns. *Illustrative figures only.</span></footer>
+</div>
+</body>
+</html>

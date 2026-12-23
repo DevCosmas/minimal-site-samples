@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maison Azure — Hotels & luxury website sample</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  @page { size: 1600px 1000px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { font-family: 'Manrope', Arial, sans-serif; color: #F7F1E7; background: #0B2A2D; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 1600px; height: 1000px; position: relative; overflow: hidden; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,27,30,.86) 0%, rgba(7,27,30,.63) 38%, rgba(7,27,30,.14) 72%, rgba(7,27,30,.28) 100%), linear-gradient(0deg, rgba(6,22,24,.88) 0%, rgba(6,22,24,.12) 46%, rgba(6,22,24,.46) 100%); }
+  header { position: absolute; left: 56px; right: 56px; top: 34px; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid rgba(247,241,231,.26); }
+  .brand { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 26px; letter-spacing: .6px; color: #FBF6EC; }
+  .brand span { font-family: 'Manrope'; font-size: 9px; letter-spacing: 3.2px; text-transform: uppercase; display: block; margin-top: 2px; color: #DCC8AC; font-weight: 600; }
+  nav { display: flex; gap: 33px; font-size: 12.5px; font-weight: 500; letter-spacing: .6px; color: #EDE4D6; }
+  nav b { color: #fff; font-weight: 600; }
+  .reserve-link { display: flex; align-items: center; gap: 20px; font-size: 12px; letter-spacing: .6px; color: #F5EEE2; }
+  .reserve-link span { border: 1px solid rgba(247,241,231,.5); padding: 11px 18px; border-radius: 100px; font-weight: 500; }
+  /* hero copy */
+  .copy { position: absolute; z-index: 3; left: 64px; top: 195px; width: 720px; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: 3.2px; text-transform: uppercase; font-weight: 600; color: #E4CDAE; margin-bottom: 24px; }
+  .eyebrow::before { content: ''; width: 36px; height: 1px; background: #E4CDAE; }
+  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 112px; line-height: .93; letter-spacing: -2.8px; color: #FCF8F0; }
+  h1 em { font-style: italic; font-weight: 300; color: #E7C99E; }
+  .lead { margin-top: 26px; max-width: 470px; font-size: 16px; line-height: 1.72; color: rgba(247,241,231,.82); font-weight: 400; }
+  .hero-links { display: flex; align-items: center; gap: 28px; margin-top: 32px; }
+  .btn { background: #EFE2CB; color: #173337; border-radius: 100px; padding: 16px 26px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; display: inline-flex; gap: 12px; align-items: center; }
+  .quiet { font-size: 13px; color: #F2EADD; border-bottom: 1px solid rgba(242,234,221,.55); padding-bottom: 4px; font-weight: 500; letter-spacing: .3px; }
+  /* right details */
+  .suites { position: absolute; right: 56px; top: 246px; z-index: 3; width: 188px; text-align: right; }
+  .suites b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-size: 62px; line-height: 1; color: #FCF8F0; }
+  .suites span { display: block; margin-top: 7px; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: #E6D6BF; line-height: 1.6; }
+  .suites::after { content: ''; display: block; width: 100%; height: 1px; background: rgba(247,241,231,.35); margin-top: 17px; }
+  .suites small { display: block; margin-top: 14px; font-size: 11px; line-height: 1.6; color: rgba(247,241,231,.72); letter-spacing: .3px; }
+  .side-note { position: absolute; right: 62px; top: 590px; z-index: 3; writing-mode: vertical-rl; font-size: 10.5px; letter-spacing: 2.8px; text-transform: uppercase; color: rgba(247,241,231,.68); }
+  /* booking bar */
+  .booking { position: absolute; z-index: 4; left: 56px; right: 56px; bottom: 34px; background: #F5EEE2; color: #173337; border-radius: 16px; padding: 18px 18px 18px 28px; display: grid; grid-template-columns: 1.15fr 1fr 1.05fr 0.8fr auto; gap: 0; align-items: center; box-shadow: 0 22px 60px rgba(0,0,0,.35); }
+  .field { padding: 3px 26px 3px 0; border-right: 1px solid rgba(23,51,55,.16); margin-right: 24px; }
+  .field small { display: block; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: #8A7B66; margin-bottom: 7px; }
+  .field b { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 23px; display: block; color: #173337; letter-spacing: -.2px; line-height: 1.1; }
+  .field span { display: block; margin-top: 4px; font-size: 10.5px; color: #7A8079; font-weight: 500; }
+  .booking .submit { background: #153E42; color: #F5EEE2; border-radius: 100px; padding: 18px 27px; font-size: 12px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .micro { position: absolute; z-index: 3; right: 62px; bottom: 164px; font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(247,241,231,.7); }
+  .micro b { color: #F0D5AF; font-weight: 600; }
+  .legal { position: absolute; z-index: 3; left: 64px; bottom: 174px; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(247,241,231,.62); }
+</style>
+</head>
+<body>
+<div class="page">
+  <img class="bg" src="../assets/img/hotel-pool.jpg" alt="Infinity pool surrounded by palms at a luxury coastal resort">
+  <div class="shade"></div>
+
+  <header>
+    <div class="brand">Maison Azure<span>Coastal retreat · Est. 2026</span></div>
+    <nav><b>Stay</b><span>Suites &amp; villas</span><span>Dining</span><span>Spa</span><span>Experiences</span><span>Journal</span></nav>
+    <div class="reserve-link"><span>+1 (800) 555-0142</span><span>Reserve</span></div>
+  </header>
+
+  <section class="copy">
+    <div class="eyebrow">A private coastal retreat</div>
+    <h1>Where the sea<br>keeps <em>time.</em></h1>
+    <p class="lead">Twenty-four suites and villas hidden between the palms and the tide. No queues, no schedules — just long mornings, warm water and a team who know your name.</p>
+    <div class="hero-links"><span class="btn">Discover the retreat <span>→</span></span><span class="quiet">View our suites</span></div>
+  </section>
+
+  <aside class="suites">
+    <b>24</b><span>Private suites<br>&amp; oceanfront villas</span>
+    <small>An adults-only sanctuary<br>on the Pacific coast.</small>
+  </aside>
+  <div class="side-note">Isla Verde · Pacific Coast</div>
+
+  <div class="micro"><b>2026 opening collection</b> · A member of The Quiet Hotels</div>
+  <div class="legal">Fictional hotel sample · Designed for client review</div>
+
+  <section class="booking">
+    <div class="field"><small>Arrival</small><b>12 June 2027</b><span>Saturday · From 3:00 pm</span></div>
+    <div class="field"><small>Departure</small><b>16 June 2027</b><span>Wednesday · Until 12:00 pm</span></div>
+    <div class="field"><small>Guests &amp; room</small><b>2 adults · 1 suite</b><span>Ocean view · King bed</span></div>
+    <div class="field" style="border-right:0;margin-right:10px"><small>Best rate</small><b>$620 <span style="display:inline;font-family:'Manrope';font-size:12px;font-weight:600">/ night</span></b><span>Breakfast included</span></div>
+    <span class="submit">Check availability <span>→</span></span>
+  </section>
+</div>
+</body>
+</html>

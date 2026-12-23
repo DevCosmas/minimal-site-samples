@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumen — E-commerce website sample</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  @page { size: 1600px 1000px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { font-family: 'DM Sans', Arial, sans-serif; color: #17201B; background: #F4F1EA; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 1600px; height: 1000px; padding: 34px 56px 28px; display: flex; flex-direction: column; position: relative; }
+  /* header */
+  header { display: flex; align-items: center; justify-content: space-between; height: 58px; flex: none; }
+  .brand { font-size: 25px; font-weight: 800; letter-spacing: 4px; }
+  .brand span { color: #FF5B35; }
+  nav { display: flex; gap: 34px; font-size: 14px; font-weight: 500; color: #4C554F; }
+  nav b { color: #17201B; font-weight: 600; }
+  .actions { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 600; }
+  .bag { background: #17201B; color: #fff; border-radius: 100px; padding: 11px 18px; display: flex; gap: 9px; align-items: center; }
+  .bag i { font-style: normal; background: #D8FF5F; color: #17201B; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+  /* hero */
+  .hero { flex: 1; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 54px; align-items: center; padding: 20px 0 22px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 700; color: #55605A; margin-bottom: 24px; }
+  .eyebrow::before { content: ''; width: 26px; height: 2px; background: #FF5B35; }
+  h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 91px; line-height: 0.96; letter-spacing: -3.4px; }
+  h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #FF5B35; }
+  .lead { margin-top: 26px; font-size: 17px; line-height: 1.65; color: #56605A; max-width: 470px; }
+  .cta-row { display: flex; align-items: center; gap: 22px; margin-top: 36px; }
+  .btn { background: #17201B; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; padding: 18px 28px; border-radius: 100px; display: inline-flex; align-items: center; gap: 12px; }
+  .btn span { color: #D8FF5F; font-size: 18px; line-height: 1; }
+  .link { font-size: 15px; font-weight: 600; border-bottom: 1.5px solid #17201B; padding-bottom: 3px; }
+  .proof { display: flex; align-items: center; gap: 18px; margin-top: 42px; }
+  .faces { display: flex; }
+  .faces div { width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid #F4F1EA; margin-left: -9px; background-size: cover; background-position: center; }
+  .faces div:first-child { margin-left: 0; background-color: #D9B8A6; }
+  .faces .f1 { background-image: url('../assets/img/fashion-model.jpg'); }
+  .faces .f2 { background-image: url('../assets/img/hotel-room.jpg'); }
+  .faces .f3 { background-image: url('../assets/img/invest-meeting.jpg'); }
+  .proof p { font-size: 13px; color: #56605A; line-height: 1.45; }
+  .proof strong { color: #17201B; font-weight: 700; }
+  /* visual */
+  .visual { position: relative; height: 572px; }
+  .hero-img { position: absolute; right: 0; top: 0; width: 100%; height: 548px; border-radius: 30px; overflow: hidden; background: #E9DFC8; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+  .hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(0,0,0,.10), transparent 45%); }
+  .tag { position: absolute; left: 26px; top: 24px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-radius: 100px; padding: 10px 16px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #FF5B35; }
+  .product-card { position: absolute; left: -22px; bottom: 0; background: #fff; border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 13px; box-shadow: 0 18px 45px rgba(23,32,27,.16); }
+  .thumb { width: 58px; height: 58px; border-radius: 14px; overflow: hidden; background: #EDE7DC; flex: none; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .product-card small { display: block; font-size: 11px; color: #778079; letter-spacing: .4px; margin-bottom: 3px; }
+  .product-card b { font-size: 14px; font-weight: 700; display: block; }
+  .product-card em { font-style: normal; font-size: 13px; color: #FF5B35; font-weight: 700; margin-left: 5px; }
+  .product-card .plus { margin-left: 12px; width: 34px; height: 34px; border-radius: 50%; background: #17201B; color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 400; }
+  .rating { position: absolute; right: 24px; top: 452px; background: #D8FF5F; border-radius: 100px; padding: 11px 17px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .rating span { font-size: 15px; letter-spacing: 1px; }
+  /* bottom products */
+  .shelf-head { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 14px; flex: none; }
+  .shelf-head h2 { font-size: 14px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+  .shelf-head span { font-size: 13px; color: #606A63; }
+  .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; height: 174px; flex: none; }
+  .item { background: #fff; border-radius: 20px; padding: 12px; display: flex; gap: 14px; align-items: center; }
+  .item .pic { width: 112px; height: 150px; border-radius: 14px; overflow: hidden; flex: none; background: #EAE4D9; }
+  .item .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .item small { font-size: 11px; color: #7A837D; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; }
+  .item h3 { font-size: 15px; font-weight: 700; margin: 6px 0 10px; line-height: 1.25; }
+  .item p { font-size: 14px; font-weight: 700; }
+  .item .old { color: #9AA29D; text-decoration: line-through; font-weight: 500; margin-left: 5px; font-size: 12px; }
+  .item .pill { display: inline-block; margin-top: 12px; font-size: 11px; font-weight: 700; background: #F4F1EA; padding: 5px 9px; border-radius: 100px; color: #4A554E; }
+  footer { display: flex; justify-content: space-between; font-size: 11px; color: #7B847E; padding-top: 16px; letter-spacing: .3px; flex: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">LUMEN<span>.</span></div>
+    <nav><b>New in</b><span>Shop</span><span>Collections</span><span>Journal</span><span>About</span></nav>
+    <div class="actions"><span>Search</span><span>Account</span><span class="bag">Bag <i>2</i></span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">The everyday edit · 2026</div>
+      <h1>Good design.<br><em>Every day.</em></h1>
+      <p class="lead">Considered objects for the way you live. Fewer things, better made, chosen to bring a little more calm to every corner of your home.</p>
+      <div class="cta-row"><a class="btn">Shop the edit <span>→</span></a><span class="link">Explore bestsellers</span></div>
+      <div class="proof">
+        <div class="faces"><div class="f1"></div><div class="f2"></div><div class="f3"></div><div style="background:#D8FF5F;display:grid;place-items:center;font-size:10px;font-weight:800">12k</div></div>
+        <p><strong>Loved by 12,000+ homes.</strong><br>4.9 average from verified buyers.</p>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="hero-img"><img src="../assets/img/ecom-headphones.jpg" alt="Mustard yellow over-ear headphones"></div>
+      <div class="tag">New arrival · Studio headphones</div>
+      <div class="rating"><span>★★★★★</span> 4.9 · 328 reviews</div>
+      <div class="product-card">
+        <div class="thumb"><img src="../assets/img/ecom-headphones.jpg" alt=""></div>
+        <div><small>Lumen Studio · Wireless</small><b>Studio Headphones <em>$129</em></b></div>
+        <div class="plus">+</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="shelf-head"><h2>Little luxuries, chosen for you</h2><span>Free delivery over $75 · 30-day easy returns</span></div>
+  <section class="shelf">
+    <div class="item"><div class="pic"><img src="../assets/img/ecom-watch.jpg" alt="Minimal wrist watch"></div><div><small>Time</small><h3>Orbit Everyday Watch</h3><p>$89 <span class="old">$110</span></p><span class="pill">Best seller</span></div></div>
+    <div class="item"><div class="pic"><img src="../assets/img/ecom-camera.jpg" alt="Instant camera"></div><div><small>Capture</small><h3>Snap Instant Camera</h3><p>$145</p><span class="pill">New</span></div></div>
+    <div class="item"><div class="pic"><img src="../assets/img/ecom-chair.jpg" alt="Teal dining chair"></div><div><small>Live</small><h3>Form Dining Chair</h3><p>$210</p><span class="pill">Only 6 left</span></div></div>
+    <div class="item"><div class="pic"><img src="../assets/img/ecom-headphones.jpg" alt="Studio headphones"></div><div><small>Listen</small><h3>Studio Headphones</h3><p>$129</p><span class="pill">Trending</span></div></div>
+  </section>
+
+  <footer><span>© 2026 Lumen Objects · Fictional brand sample</span><span>Free carbon-neutral shipping · Secure checkout · Designed to last</span></footer>
+</div>
+</body>
+</html>

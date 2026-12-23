@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Porter — Delivery website sample</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  @page { size: 1600px 1000px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { font-family: 'Space Grotesk', Arial, sans-serif; color: #121712; background: #F4F5EE; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 1600px; height: 1000px; padding: 30px 52px 22px; display: flex; flex-direction: column; background: radial-gradient(700px 400px at 10% 100%, rgba(215,255,63,.25), transparent 70%); }
+  header { display: flex; align-items: center; justify-content: space-between; height: 54px; flex: none; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 25px; font-weight: 700; letter-spacing: -1.2px; }
+  .brand i { width: 29px; height: 29px; border-radius: 9px; background: #1B2B20; display: inline-grid; place-items: center; }
+  .brand i svg { width: 17px; height: 17px; }
+  nav { display: flex; gap: 32px; font-size: 13.5px; font-weight: 500; color: #4C574F; }
+  nav b { color: #121712; font-weight: 600; }
+  .actions { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; }
+  .login { padding: 11px 17px; border: 1px solid rgba(18,23,18,.22); border-radius: 100px; }
+  .start { padding: 12px 19px; border-radius: 100px; background: #121712; color: #fff; display: inline-flex; align-items: center; gap: 9px; }
+  .start b { width: 7px; height: 7px; border-radius: 50%; background: #D7FF3F; }
+  /* hero */
+  .hero { flex: 1; display: grid; grid-template-columns: 0.98fr 1.02fr; gap: 48px; padding: 24px 0 20px; align-items: center; min-height: 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 9px; background: #E6EACB; border-radius: 100px; padding: 8px 14px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 21px; }
+  .eyebrow i { width: 7px; height: 7px; background: #2C7A43; border-radius: 50%; }
+  h1 { font-size: 82px; line-height: .95; letter-spacing: -4.4px; font-weight: 600; }
+  h1 .hi { background: #D7FF3F; padding: 0 10px 2px; border-radius: 12px; display: inline-block; transform: rotate(-1.2deg); }
+  .lead { font-size: 16px; line-height: 1.65; color: #546056; max-width: 475px; margin-top: 25px; }
+  .track { display: flex; align-items: center; background: #fff; border: 1px solid rgba(18,23,18,.10); border-radius: 100px; padding: 6px 6px 6px 22px; max-width: 470px; margin-top: 30px; box-shadow: 0 12px 30px rgba(18,23,18,.06); }
+  .track .pin { display: flex; align-items: center; gap: 10px; flex: 1; font-size: 14px; color: #6D776F; font-weight: 500; }
+  .track .pin b { color: #121712; font-weight: 600; }
+  .track .go { background: #121712; color: #D7FF3F; border-radius: 100px; padding: 15px 21px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; flex: none; }
+  .hero-points { display: flex; gap: 22px; margin-top: 24px; font-size: 12.5px; color: #445147; font-weight: 500; }
+  .hero-points span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-points span::before { content: '✓'; width: 17px; height: 17px; border-radius: 50%; background: #D7FF3F; color: #121712; display: inline-grid; place-items: center; font-size: 10px; font-weight: 700; }
+  /* visual */
+  .visual { position: relative; height: 556px; }
+  .hero-photo { position: absolute; inset: 0 0 0 0; border-radius: 28px; overflow: hidden; background: #C9CEC8; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 56% center; }
+  .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,12,.06) 40%, rgba(10,18,12,.52)); }
+  .top-chip { position: absolute; left: 20px; top: 20px; z-index: 2; background: #D7FF3F; color: #121712; border-radius: 100px; padding: 10px 15px; font-size: 11.5px; font-weight: 700; letter-spacing: .3px; display: flex; align-items: center; gap: 8px; }
+  .top-chip i { width: 7px; height: 7px; background: #121712; border-radius: 50%; }
+  .live { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; background: rgba(250,251,245,.96); border-radius: 20px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; box-shadow: 0 20px 45px rgba(0,0,0,.22); }
+  .avatar { width: 48px; height: 48px; border-radius: 14px; overflow: hidden; flex: none; background: #DCE1D8; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; filter: grayscale(1); }
+  .live-copy { flex: 1; }
+  .live-copy small { display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; color: #68736A; margin-bottom: 4px; }
+  .live-copy small em { font-style: normal; color: #1C6C3B; }
+  .live-copy b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
+  .live-copy b span { color: #778179; font-weight: 500; }
+  .bar { height: 5px; background: #E1E6DC; border-radius: 100px; margin-top: 9px; overflow: hidden; }
+  .bar i { display: block; width: 72%; height: 100%; background: #1B2B20; border-radius: 100px; }
+  .live .eta { font-size: 10.5px; color: #5B675D; font-weight: 600; flex: none; text-align: center; padding-left: 15px; border-left: 1px solid #DFE4DA; line-height: 1.35; }
+  .live .eta b { display: block; font-size: 20px; color: #121712; letter-spacing: -0.6px; }
+  /* bottom panel */
+  .panel { flex: none; background: #17231B; color: #F2F4EA; border-radius: 24px; padding: 22px 28px; display: grid; grid-template-columns: 0.85fr 1.45fr 0.8fr; gap: 30px; align-items: center; }
+  .panel h2 { font-size: 24px; letter-spacing: -1px; line-height: 1.1; font-weight: 600; }
+  .panel h2 em { font-style: normal; color: #D7FF3F; }
+  .panel .sub { font-size: 11.5px; color: #9EADA2; margin-top: 7px; }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .service { padding: 2px 18px; border-left: 1px solid rgba(242,244,234,.14); }
+  .service:first-child { border-left: 0; padding-left: 0; }
+  .service i { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgba(215,255,63,.13); color: #D7FF3F; margin-bottom: 9px; }
+  .service i svg { width: 16px; height: 16px; }
+  .service b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .service span { font-size: 11px; color: #A2B1A6; line-height: 1.45; display: block; }
+  .stats { display: flex; flex-direction: column; gap: 9px; border-left: 1px solid rgba(242,244,234,.14); padding-left: 25px; }
+  .stat { display: flex; align-items: baseline; gap: 9px; }
+  .stat b { font-size: 24px; font-weight: 600; letter-spacing: -1px; color: #D7FF3F; }
+  .stat span { font-size: 10.5px; color: #A2B1A6; line-height: 1.25; }
+  footer { display: flex; justify-content: space-between; font-size: 10.5px; color: #7F8981; padding-top: 14px; letter-spacing: .2px; flex: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand"><i><svg viewBox="0 0 24 24" fill="none"><path d="M3 8h11v8H3zM14 11h4l3 3v2h-7z" stroke="#D7FF3F" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.7" fill="#D7FF3F"/><circle cx="17" cy="17.5" r="1.7" fill="#D7FF3F"/></svg></i>porter</div>
+    <nav><b>Send a parcel</b><span>Track</span><span>For business</span><span>Coverage</span><span>Help</span></nav>
+    <div class="actions"><span class="login">Log in</span><span class="start"><b></b>Send something</span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><i></i> Same-day delivery · Now in 14 cities</div>
+      <h1>From cart to door.<br>In hours, <span class="hi">not days.</span></h1>
+      <p class="lead">One simple delivery partner for shops, sellers and people who need it there today. Book in seconds, follow every step, and get a real answer when you need one.</p>
+      <div class="track">
+        <div class="pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z" stroke="#121712" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" fill="#D7FF3F" stroke="#121712" stroke-width="1.6"/></svg><span>Pickup postcode&nbsp; <b>SW1A 1AA</b></span></div>
+        <span class="go">Check my area →</span>
+      </div>
+      <div class="hero-points"><span>60-minute pickup</span><span>Live tracking</span><span>Real-time price</span></div>
+    </div>
+    <div class="visual">
+      <div class="hero-photo"><img src="../assets/img/pex-delivery-5.jpg" alt="Courier carrying parcels from a delivery van"><span class="top-chip"><i></i> Porter Same-Day</span>
+        <div class="live">
+          <div class="avatar"><img src="../assets/img/pex-delivery-4.jpg" alt="Courier portrait"></div>
+          <div class="live-copy">
+            <small><span>Order #PTR-4821</span><em>● Out for delivery</em></small>
+            <b>Your parcel is 3 stops away <span>· 12 min</span></b>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="eta"><b>12′</b>to your door</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div><h2>Built for every<br><em>kind of delivery.</em></h2><p class="sub">From a single envelope to a daily route.</p></div>
+    <div class="services">
+      <div class="service"><i><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 5 13h6l-1 9 9-12h-6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></i><b>Same-day</b><span>Pickup in under an hour. Delivered today.</span></div>
+      <div class="service"><i><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><b>Scheduled</b><span>Choose a date and a two-hour window.</span></div>
+      <div class="service"><i><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12M9 20v-6h6v6M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></i><b>For business</b><span>Returns, routes and API tracking built in.</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>99.2%</b><span>delivered on time, last 90 days</span></div>
+      <div class="stat"><b>38 min</b><span>average time to pickup</span></div>
+    </div>
+  </section>
+  <footer><span>© 2026 Porter Logistics · Fictional brand sample for design review</span><span>Carbon-neutral last mile · Insured up to $2,500 · Support 7 days a week</span></footer>
+</div>
+</body>
+</html>
