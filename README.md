@@ -1,16 +1,35 @@
-# Site Studies 2026 — Five Website Design Samples
+# Site Studies 2026 — 13-Page Offline Site + Five PDF Samples
 
-Five modern, minimalist homepage concepts for client presentations, packed into one **offline gallery** with a **vector PDF** for each industry.
+A complete **offline studio website** with five **modern, minimalist homepage samples** for client presentations — one for each industry — plus a case study for every direction.
 
-![Offline gallery preview](previews/gallery-preview.jpg)
+![Offline studio site preview](previews/gallery-preview.jpg)
 
-## Open the samples
+## Open the site
 
 1. Open `index.html` in Chrome, Edge, Firefox or Safari. No server and no internet connection are needed.
-2. Click any preview (or **Open sample PDF**) to view the full PDF inside the gallery.
-3. Use **Download PDF** on each sample, or **Download all PDFs** for `five-pdf-samples.zip`.
+2. Use the top navigation to move across all **13 pages**.
+3. Click any sample preview (or **Open sample PDF**) to view the full PDF in the built-in viewer.
+4. Use **Download PDF** on any sample, or **Download all PDFs** for `five-pdf-samples.zip`.
 
-## The five samples
+## The 13 pages
+
+| Page | File | What it does |
+|------|------|--------------|
+| Home | `index.html` | Collection of the five samples, quick stats and download links |
+| Work | `work.html` | All five directions side by side, with PDF and case study links |
+| Case study 01 | `case-lumen.html` | E-commerce: idea, four page features, palette, type and results |
+| Case study 02 | `case-northstar.html` | Investment: idea, proof strategy, specs and download |
+| Case study 03 | `case-atelier-noir.html` | Clothing: editorial layout, craft proof and next steps |
+| Case study 04 | `case-porter.html` | Delivery: speed, tracking UI and service hierarchy |
+| Case study 05 | `case-maison-azure.html` | Hotels & luxury: mood, booking bar and quiet scarcity |
+| Services | `services.html` | Six connected services and three ways to work together |
+| Process | `process.html` | Five calm steps from discovery to launch and care |
+| Packages | `packages.html` | Launch, Studio and Flagship scopes, sample pricing and add-ons |
+| About | `about.html` | Studio point of view, working rules and ideal fit |
+| FAQ | `faq.html` | Twelve plain answers about scope, design, handover and the pack |
+| Contact | `contact.html` | Offline brief builder — prepares a copyable summary, sends nothing |
+
+## The five PDF samples
 
 | # | Industry | Brand concept | Direction | PDF |
 |---|----------|---------------|-----------|-----|
@@ -28,23 +47,42 @@ All brands, names, copy, prices, offers and figures are **fictional** and were w
 
 ```text
 .
-├── index.html                  # Offline client gallery (open this)
+├── index.html                  # Home — open this first
+├── work.html                   # Work / all five samples
+├── case-*.html                 # Five case study pages
+├── services.html               # Services
+├── process.html                # Process
+├── packages.html               # Packages and sample pricing
+├── about.html                  # About the studio
+├── faq.html                    # FAQ
+├── contact.html                # Contact + offline brief builder
 ├── five-pdf-samples.zip        # All 5 PDFs in one download
-├── site-studies-2026.zip       # Full pack: gallery + PDFs + sources + assets
+├── site-studies-2026.zip       # Full pack: 13-page site + PDFs + sources + assets
 ├── pdfs/                       # The five client-ready PDFs
-├── previews/                   # JPG previews used by the gallery
+├── previews/                   # JPG previews used by the site
 ├── source/                     # Editable HTML/CSS source for each PDF
 ├── assets/
+│   ├── site.css                # Shared styles for the 13-page site
+│   ├── site.js                 # PDF viewer + offline brief builder
 │   ├── fonts/                  # Local open-source fonts (works offline)
 │   └── img/                    # Local photography
 └── scripts/
+    ├── build-pages.mjs         # Regenerates the 12 inner pages
     ├── build.mjs               # Rebuilds every PDF + preview with Chrome
     └── fetch-fonts.mjs         # Re-downloads the local font files
 ```
 
-## Edit or rebuild a sample
+## Edit or rebuild
 
-Edit the matching file in `source/`, then run:
+**Inner site pages:** edit content in `scripts/build-pages.mjs`, then run:
+
+```bash
+node scripts/build-pages.mjs
+```
+
+This writes `work.html`, the five `case-*.html` pages, `services.html`, `process.html`, `packages.html`, `about.html`, `faq.html` and `contact.html`. The home page (`index.html`) and shared styles (`assets/site.css`, `assets/site.js`) are edited directly.
+
+**PDF samples:** edit the matching file in `source/`, then run:
 
 ```bash
 node scripts/build.mjs
@@ -66,10 +104,12 @@ Node 20+ and Chrome/Edge are needed only for rebuilding. Viewing and presenting 
 
 ## Presenting tips
 
-- Open `index.html`, then click the first sample to enter the PDF viewer. Use the arrow keys to move between pages inside the viewer; close with **Esc**.
-- Use **Open in new tab** in the PDF window for full-screen presentation.
-- The PDFs do not depend on the gallery — you can send any single PDF directly to a client.
-- Suggested demo order: E-commerce → Investment → Clothing → Delivery → Hotels & luxury. Each shows a different layout logic, not five recolours of one page.
+- Open `index.html` to start. The top navigation covers Work, Services, Process, Packages, About and FAQ; **Start a project** opens Contact.
+- Click any sample preview to enter the PDF viewer. Close it with **Esc** or the ✕ button. Use **Open in new tab** for full-screen presentation.
+- Open a **case study** from any card, or go to **Work**, to explain the thinking behind a direction before showing the PDF.
+- Suggested demo order: Home → Work → E-commerce (Lumen) → Investment (Northstar) → Clothing (Atelier Noir) → Delivery (Porter) → Hotels & luxury (Maison Azure) → Packages → Contact.
+- The **Contact** page form is an offline demo. It checks the fields, builds a brief summary and lets you copy it. It does not send or store data. Connect it to a form service when the site goes live.
+- The PDFs do not depend on the site — you can send any single PDF directly to a client.
 
 ## Credits and licenses
 

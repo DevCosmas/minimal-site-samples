@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Site Studies 2026 — Five website design samples</title>
-<meta name="description" content="Five modern, minimalist website design samples across e-commerce, investment, clothing, delivery and luxury hotels. Works offline; every sample is a PDF.">
+<title>Site Studies 2026 — Five website design samples + 13-page studio site</title>
+<meta name="description" content="A 13-page offline studio site with five modern, minimalist website design samples across e-commerce, investment, clothing, delivery and luxury hotels. Every sample is a vector PDF.">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
   :root { --paper:#F2EFE8; --ink:#151815; --muted:#666A62; --line:rgba(21,24,21,.14); --green:#173229; --lime:#D8F36A; --blue:#2B46FF; --white:#FBFAF6; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -16,15 +17,7 @@
   a { color:inherit; text-decoration:none; }
   img { display:block; max-width:100%; }
   .wrap { width:min(1320px, calc(100% - 72px)); margin:0 auto; }
-  /* top bar */
-  .topline { border-bottom:1px solid var(--line); }
-  .topline .wrap { display:flex; align-items:center; justify-content:space-between; height:74px; gap:20px; }
-  .logo { display:flex; align-items:center; gap:12px; font-weight:800; font-size:13px; letter-spacing:2.6px; }
-  .logo i { width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--lime); display:grid; place-items:center; font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-weight:400; font-size:18px; letter-spacing:0; }
-  .logo span { font-weight:600; color:#8A8C84; letter-spacing:1.8px; padding-left:12px; border-left:1px solid var(--line); }
-  .top-meta { display:flex; align-items:center; gap:16px; font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.2px; }
-  .offline { display:inline-flex; align-items:center; gap:8px; background:#E5E9D2; color:#2A3B25; padding:7px 12px; border-radius:100px; font-size:11px; font-weight:700; letter-spacing:.4px; }
-  .offline::before { content:''; width:7px; height:7px; border-radius:50%; background:#4E7A36; }
+  /* header, footer and shared styles live in assets/site.css */
   /* hero */
   .hero { display:grid; grid-template-columns:1.35fr .65fr; gap:64px; align-items:end; padding:78px 0 62px; }
   .eyebrow { display:flex; align-items:center; gap:12px; font-size:11px; letter-spacing:2.4px; text-transform:uppercase; font-weight:700; color:#5F655C; margin-bottom:24px; }
@@ -40,7 +33,7 @@
   .btn-dark span { color:var(--lime); }
   .btn-line { border:1px solid rgba(21,24,21,.25); background:rgba(255,255,255,.35); }
   .btn-line:hover { background:#fff; }
-  .hero-meta { display:flex; gap:30px; margin-top:38px; padding-top:22px; border-top:1px solid var(--line); }
+  .hero-meta { display:flex; gap:24px; margin-top:38px; padding-top:22px; border-top:1px solid var(--line); }
   .hero-meta b { display:block; font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:32px; line-height:1; }
   .hero-meta span { display:block; margin-top:5px; font-size:10.5px; letter-spacing:1.4px; text-transform:uppercase; color:#787B73; font-weight:600; }
   /* section head */
@@ -77,7 +70,9 @@
   .card.third .card-desc { font-size:13.5px; }
   .card-tags { display:flex; flex-wrap:wrap; gap:7px; margin:15px 0 18px; }
   .card-tags span { font-size:10.5px; font-weight:700; letter-spacing:.4px; color:#4C5249; background:rgba(21,24,21,.06); border-radius:100px; padding:6px 10px; }
-  .card-actions { display:flex; align-items:center; gap:18px; margin-top:auto; padding-top:16px; border-top:1px solid var(--line); }
+  .card-actions { display:flex; flex-wrap:wrap; align-items:center; gap:11px 18px; margin-top:auto; padding-top:16px; border-top:1px solid var(--line); }
+  .case-link { font-size:12px; font-weight:800; color:#2B46FF; white-space:nowrap; }
+  .case-link:hover { text-decoration:underline; }
   .open-pdf { display:inline-flex; align-items:center; gap:9px; font-size:12.5px; font-weight:800; letter-spacing:.2px; }
   .open-pdf i { width:25px; height:25px; border-radius:50%; background:var(--ink); color:var(--lime); display:grid; place-items:center; font-style:normal; font-size:13px; transition:transform .2s ease; }
   .open-pdf:hover i { transform:rotate(45deg); }
@@ -96,11 +91,7 @@
   .card--dark .btn-ghost { border:1px solid rgba(244,242,233,.28); color:#F4F2E9; }
   .card--dark .dark-foot { display:flex; align-items:center; justify-content:flex-end; text-align:right; gap:9px; margin-top:28px; padding-top:20px; border-top:1px solid rgba(244,242,233,.16); font-size:11.5px; color:#9FB3A4; position:relative; z-index:1; line-height:1.5; }
   .card--dark .dark-foot b { color:#E7F5BE; font-weight:700; }
-  /* footer */
-  footer { border-top:1px solid var(--line); padding:28px 0 36px; }
-  footer .wrap { display:flex; align-items:center; justify-content:space-between; gap:24px; }
-  footer p { font-size:11.5px; line-height:1.6; color:#787B73; max-width:720px; }
-  footer .foot-brand { font-size:11px; font-weight:800; letter-spacing:2px; white-space:nowrap; }
+  /* footer and modal styles live in assets/site.css */
   /* modal */
   .modal { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:22px; }
   .modal.open { display:flex; }
@@ -142,8 +133,6 @@
     .card--dark { padding:30px 24px; border-radius:20px; }
     .card--dark h2 { font-size:44px; }
     .view-hint { opacity:1; transform:none; }
-    footer .wrap { display:block; }
-    .foot-brand { display:block; margin-bottom:12px; }
     .sheet { height:95vh; }
     .sheet-title span { display:none; }
     .sheet-actions .quiet.extra { display:none; }
@@ -155,26 +144,27 @@
 
 <div class="topline">
   <div class="wrap">
-    <div class="logo"><i>S</i> SITE STUDIES <span>VOL. 01 / 2026</span></div>
-    <div class="top-meta"><span>Client presentation</span><span class="offline">Works offline</span></div>
+    <a class="logo" href="index.html" aria-label="Site Studies home"><i>S</i> SITE STUDIES <span>VOL. 01 / 2026</span></a>
+    <nav class="mainnav" aria-label="Main navigation"><a href="work.html">Work</a><a href="services.html">Services</a><a href="process.html">Process</a><a href="packages.html">Packages</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
+    <div class="nav-right"><span class="offline">Works offline</span><a class="nav-cta" href="contact.html">Start a project <span>↗</span></a></div>
   </div>
 </div>
 
 <header class="hero wrap">
   <div>
-    <div class="eyebrow">Five website directions · One PDF each</div>
+    <div class="eyebrow">Five directions · A 13-page offline site</div>
     <h1>Five sites.<br>Five ways to be <em>remembered.</em></h1>
   </div>
   <div class="hero-side">
-    <p>A small collection of modern, minimal homepage concepts across five industries. Open any sample to present it, or download the PDF to share with your client.</p>
+    <p>Five modern, minimal website concepts across five industries — inside a complete studio site. Open any PDF to present it, read the case study behind it, or download the pack for your client.</p>
     <div class="hero-actions">
       <a class="btn btn-dark" href="#samples">Browse the samples <span>↓</span></a>
       <a class="btn btn-line" href="five-pdf-samples.zip" download>Download all PDFs</a>
     </div>
     <div class="hero-meta">
       <div><b>05</b><span>Industries</span></div>
+      <div><b>13</b><span>Site pages</span></div>
       <div><b>05</b><span>PDF files</span></div>
-      <div><b>16:10</b><span>Presentation size</span></div>
       <div><b>0</b><span>Internet needed</span></div>
     </div>
   </div>
@@ -183,7 +173,7 @@
 <main class="wrap" id="samples">
   <div class="samples-head">
     <h2>The collection</h2>
-    <p><b>Click any preview to open the full PDF.</b> Each design is a vector PDF with selectable text and embedded fonts. Every brand below is fictional and made for this presentation.</p>
+    <p><b>Click any preview to open the full PDF.</b> Five one-page vector PDFs, 1600 × 1000, with selectable text and embedded fonts. Open a case study for the thinking behind each design.</p>
   </div>
 
   <div class="grid">
@@ -198,7 +188,7 @@
         <h3>Lumen <span>— Good design. Every day.</span></h3>
         <p class="card-desc">A warm, product-first storefront for a curated home and tech brand. A bold editorial headline, one hero object and a clean shelf of bestsellers make browsing feel effortless.</p>
         <div class="card-tags"><span>Product hero</span><span>Best-seller shelf</span><span>Editorial serif</span><span>Soft cream palette</span></div>
-        <div class="card-actions"><button class="open-pdf" type="button" data-open="pdfs/01-lumen-ecommerce.pdf" data-title="Lumen" data-kicker="01 · E-commerce"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/01-lumen-ecommerce.pdf" download>Download PDF ↓</a></div>
+        <div class="card-actions"><a class="case-link" href="case-lumen.html">Case study →</a><button class="open-pdf" type="button" data-open="pdfs/01-lumen-ecommerce.pdf" data-title="Lumen" data-kicker="01 · E-commerce"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/01-lumen-ecommerce.pdf" download>Download PDF ↓</a></div>
       </div>
     </article>
 
@@ -213,7 +203,7 @@
         <h3>Northstar Capital <span>— A longer view.</span></h3>
         <p class="card-desc">Quiet confidence for a private wealth firm. Deep forest green, a classical serif and a live portfolio card turn dry financial proof into a clear, human story.</p>
         <div class="card-tags"><span>Portfolio card</span><span>Proof metrics</span><span>Forest green</span><span>Premium trust</span></div>
-        <div class="card-actions"><button class="open-pdf" type="button" data-open="pdfs/02-northstar-investment.pdf" data-title="Northstar Capital" data-kicker="02 · Investment"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/02-northstar-investment.pdf" download>Download PDF ↓</a></div>
+        <div class="card-actions"><a class="case-link" href="case-northstar.html">Case study →</a><button class="open-pdf" type="button" data-open="pdfs/02-northstar-investment.pdf" data-title="Northstar Capital" data-kicker="02 · Investment"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/02-northstar-investment.pdf" download>Download PDF ↓</a></div>
       </div>
     </article>
 
@@ -228,7 +218,7 @@
         <h3>Atelier Noir <span>— Quiet forms.</span></h3>
         <p class="card-desc">An editorial fashion lookbook with campaign photography, a restrained rust accent and small-run product cards that feel like a magazine spread.</p>
         <div class="card-tags"><span>Campaign layout</span><span>Lookbook grid</span><span>Fashion serif</span></div>
-        <div class="card-actions"><button class="open-pdf" type="button" data-open="pdfs/03-atelier-noir-clothing.pdf" data-title="Atelier Noir" data-kicker="03 · Clothing"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/03-atelier-noir-clothing.pdf" download>PDF ↓</a></div>
+        <div class="card-actions"><a class="case-link" href="case-atelier-noir.html">Case study →</a><button class="open-pdf" type="button" data-open="pdfs/03-atelier-noir-clothing.pdf" data-title="Atelier Noir" data-kicker="03 · Clothing"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/03-atelier-noir-clothing.pdf" download>PDF ↓</a></div>
       </div>
     </article>
 
@@ -243,7 +233,7 @@
         <h3>Porter <span>— In hours, not days.</span></h3>
         <p class="card-desc">Fast, friendly and built to convert. A bold poster headline, instant postcode check and a live tracking card make the service clear in one glance.</p>
         <div class="card-tags"><span>Instant quote</span><span>Live tracking</span><span>Electric lime</span></div>
-        <div class="card-actions"><button class="open-pdf" type="button" data-open="pdfs/04-porter-delivery.pdf" data-title="Porter" data-kicker="04 · Delivery"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/04-porter-delivery.pdf" download>PDF ↓</a></div>
+        <div class="card-actions"><a class="case-link" href="case-porter.html">Case study →</a><button class="open-pdf" type="button" data-open="pdfs/04-porter-delivery.pdf" data-title="Porter" data-kicker="04 · Delivery"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/04-porter-delivery.pdf" download>PDF ↓</a></div>
       </div>
     </article>
 
@@ -258,7 +248,7 @@
         <h3>Maison Azure <span>— Where the sea keeps time.</span></h3>
         <p class="card-desc">Full-bleed photography, a poetic serif and a booking bar that is ready for the guest. This direction sells the feeling of the stay before the room rate.</p>
         <div class="card-tags"><span>Full-bleed hero</span><span>Booking bar</span><span>Quiet luxury</span></div>
-        <div class="card-actions"><button class="open-pdf" type="button" data-open="pdfs/05-maison-azure-hotels-luxury.pdf" data-title="Maison Azure" data-kicker="05 · Hotels & luxury"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/05-maison-azure-hotels-luxury.pdf" download>PDF ↓</a></div>
+        <div class="card-actions"><a class="case-link" href="case-maison-azure.html">Case study →</a><button class="open-pdf" type="button" data-open="pdfs/05-maison-azure-hotels-luxury.pdf" data-title="Maison Azure" data-kicker="05 · Hotels & luxury"><i>↗</i> Open sample PDF</button><a class="dl-pdf" href="pdfs/05-maison-azure-hotels-luxury.pdf" download>PDF ↓</a></div>
       </div>
     </article>
 
@@ -279,10 +269,20 @@
   </div>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <p>All five brands, names, figures and offers are fictional and created only for this design presentation. Photography is sourced from Unsplash and Pexels; fonts are open-source and stored locally. No internet connection is needed to view this pack.</p>
-    <span class="foot-brand">SITE STUDIES · 2026</span>
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html"><i>S</i> SITE STUDIES</a>
+        <p>Modern, minimal websites for brands that want to be remembered. This is a fictional studio site made to present five design directions.</p>
+      </div>
+      <div class="footer-cols">
+        <div><span class="foot-label">Explore</span><a href="work.html">Work</a><a href="services.html">Services</a><a href="process.html">Process</a><a href="packages.html">Packages</a></div>
+        <div><span class="foot-label">Studio</span><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="index.html#samples">The collection</a></div>
+        <div><span class="foot-label">Sample pack</span><a href="five-pdf-samples.zip" download>Download all PDFs ↓</a><a href="work.html">Open case studies</a><a href="index.html">Home</a></div>
+      </div>
+    </div>
+    <div class="footer-base"><span>© 2026 Site Studies · Fictional studio sample for client review</span><span>All brands, names, figures and offers are fictional. Works offline; no internet needed.</span></div>
   </div>
 </footer>
 

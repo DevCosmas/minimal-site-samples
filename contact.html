@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — start a project — Site Studies 2026</title>
+<meta name="description" content="Tell us what you want to build. Build a short project brief offline and copy it to send.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="topline">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Site Studies home"><i>S</i> SITE STUDIES <span>VOL. 01 / 2026</span></a>
+    <nav class="mainnav" aria-label="Main navigation">
+      <a href="work.html">Work</a><a href="services.html">Services</a><a href="process.html">Process</a><a href="packages.html">Packages</a><a href="about.html">About</a><a href="faq.html">FAQ</a>
+    </nav>
+    <div class="nav-right"><span class="offline">Works offline</span><a class="nav-cta" href="contact.html">Start a project <span>↗</span></a></div>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span><b>Contact</b></div>
+    <div class="page-hero-grid">
+      <div>
+        <div class="eyebrow">Start a project</div>
+        <h1>Tell us what you want<br><em>to build.</em></h1>
+      </div>
+      <div class="page-intro">
+        <p>A few sentences are enough to begin. Tell us what is not working today, who the site is for and roughly when you need it.</p>
+        <div class="mini-meta"><span>Reply within 1 business day</span><span>Remote · worldwide</span><span>No hard sell</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contact-layout">
+    <div class="contact-copy">
+      <div class="eyebrow">What happens next</div>
+      <h2>A good brief starts with <em>a simple story.</em></h2>
+      <p>Use the form to shape your brief, or send a rough note by email. You do not need a full specification — we will ask the right questions from there.</p>
+      <div class="contact-next">
+        <div class="contact-next-row"><b>01</b><div><h3>You send a brief</h3><p>Share the goal, timing and a rough budget. Rough ideas are welcome.</p></div></div>
+        <div class="contact-next-row"><b>02</b><div><h3>We reply within one business day</h3><p>Expect a few sharp questions and an honest view on fit and scope.</p></div></div>
+        <div class="contact-next-row"><b>03</b><div><h3>We meet for 30 minutes</h3><p>If it makes sense, we agree next steps and send a fixed proposal.</p></div></div>
+      </div>
+      <div class="contact-detail">
+        <span><i>✉</i> hello@sitestudies.example</span>
+        <span><i>◌</i> Remote · working worldwide</span>
+        <span><i>◷</i> Mon–Fri · 9:00–17:00 WAT</span>
+      </div>
+      <p style="font-size:11.5px;line-height:1.6;color:#858980;margin-top:16px">This is a fictional studio page for the sample pack. The email address is a placeholder.</p>
+    </div>
+
+    <form class="brief-form" id="briefForm" novalidate>
+      <h2>Build your brief</h2>
+      <p class="form-sub">Takes about a minute. Nothing is sent or stored — this offline demo prepares a summary you can copy.</p>
+      <div class="form-grid">
+        <div class="form-field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Ada Okafor" required></div>
+        <div class="form-field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="ada@brand.com" required></div>
+        <div class="form-field"><label for="company">Brand or company</label><input id="company" name="company" type="text" placeholder="Northwind Studio"></div>
+        <div class="form-field"><label for="industry">Industry</label><select id="industry" name="industry"><option>E-commerce</option><option>Investment / finance</option><option>Clothing / fashion</option><option>Delivery / logistics</option><option>Hotels / luxury</option><option>Other</option></select></div>
+        <div class="form-field"><label for="budget">Budget range</label><select id="budget" name="budget"><option>Under $2,500</option><option selected>$2,500 – $5,000</option><option>$5,000 – $10,000</option><option>$10,000+</option><option>Not sure yet</option></select></div>
+        <div class="form-field full"><label for="timeline">When do you need it?</label><select id="timeline" name="timeline"><option>As soon as possible</option><option selected>In 1–2 months</option><option>In 3+ months</option><option>Just exploring for now</option></select></div>
+        <div class="form-field full"><label for="message">What are we building?</label><textarea id="message" name="message" rows="4" placeholder="A new site for our clothing label. The current one looks dated, and customers cannot find the collection or checkout easily. We need a fresh homepage, a collection page and a simple way to add new drops." required></textarea></div>
+      </div>
+      <div class="form-foot">
+        <small>Offline demo. No data leaves this page or is saved.</small>
+        <button class="btn btn-dark" type="submit">Prepare my brief <span>→</span></button>
+      </div>
+    </form>
+
+    <div class="brief-result" id="briefResult" hidden>
+      <span class="result-badge">● Brief ready</span>
+      <h2 id="briefResultTitle">Your brief is ready.</h2>
+      <p>This is an offline demo, so nothing was sent or stored. Copy the summary below and send it however you like — or connect this form to your form service when the site goes live.</p>
+      <div class="brief-summary" id="briefSummary"></div>
+      <div class="result-actions">
+        <button class="btn btn-dark" type="button" id="copyBrief">Copy brief</button>
+        <button class="btn btn-line" type="button" id="editBrief">Edit brief</button>
+        <a class="btn btn-line" href="work.html">Browse samples</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-band-in">
+      <div>
+        <div class="eyebrow light">Prefer to look first?</div>
+        <h2>See the work.<br><em>Then say hello.</em></h2>
+      </div>
+      <div class="cta-band-side">
+        <p>Five industries, five PDFs and a full case study behind each direction. Find the one that feels closest to your brand.</p>
+        <div class="cta-band-actions">
+          <a class="btn btn-lime" href="work.html">Browse the work ↗</a>
+          <a class="btn btn-ghost-light" href="five-pdf-samples.zip">Download all PDFs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="index.html"><i>S</i> SITE STUDIES</a>
+        <p>Modern, minimal websites for brands that want to be remembered. This is a fictional studio site made to present five design directions.</p>
+      </div>
+      <div class="footer-cols">
+        <div><span class="foot-label">Explore</span><a href="work.html">Work</a><a href="services.html">Services</a><a href="process.html">Process</a><a href="packages.html">Packages</a></div>
+        <div><span class="foot-label">Studio</span><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="index.html#samples">The collection</a></div>
+        <div><span class="foot-label">Sample pack</span><a href="five-pdf-samples.zip" download>Download all PDFs ↓</a><a href="work.html">Open case studies</a><a href="index.html">Home</a></div>
+      </div>
+    </div>
+    <div class="footer-base"><span>© 2026 Site Studies · Fictional studio sample for client review</span><span>All brands, names, figures and offers are fictional. Works offline; no internet needed.</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title"><span id="modalKicker">01 · E-commerce</span><b id="modalTitle">Lumen</b></div>
+      <div class="sheet-actions">
+        <a class="quiet extra" id="modalOpenTab" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <a class="solid" id="modalDownload" href="#" download>Download PDF ↓</a>
+        <button class="close" type="button" data-close aria-label="Close PDF preview">✕</button>
+      </div>
+    </div>
+    <iframe id="pdfFrame" title="PDF preview"></iframe>
+  </div>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
